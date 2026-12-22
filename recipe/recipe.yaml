@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  name: ruby-rc4
+  version: "0.1.5"
+  ruby_min: "3.3"
+
+package:
+  name: rb-ruby-rc4
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 00cc40a39d20b53f5459e7ea006a92cf584e9bc275e2a6f7aa1515510e896c03
+
+build:
+  number: 3
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies -n $PREFIX/bin ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/rc4.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r rc4 -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r rc4 -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/ruby-rc4
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE
+  summary: RubyRC4 is a pure Ruby implementation of the RC4 algorithm.
+  documentation: https://www.rubydoc.info/gems/ruby-rc4
+  repository: https://github.com/caiges/ruby-rc4
+
+extra:
+  recipe-maintainers:
+    - ajaypnair09
+    - rudispr
